@@ -32,3 +32,7 @@ ctest --test-dir win32-mouse-test -C Release --output-on-failure
 ```
 
 Тест открывает окно и отправляет ввод через `SendInput`. Он проверяет доставку движения, клика и прокрутки, в том числе движение при остановленном основном потоке. Связку с ZenGin, отрисовку и плавность проверяй в самой игре. [Исходник теста](https://github.com/piratvasyamorexod-alt/OdysseeQuestInspector/blob/c6cacbd167837afe84364069ecc25a29e97bca81/tests/win32/journal_mouse.cpp) · [Сценарии проверки](mouse-input.md#как-повторить-проверку)
+
+## Поле комментария в VDF
+
+В Odyssee Quest Inspector 1.3.3 сборка проверяет 16-байтовую подпись Gothic II по смещению 256, затем заполняет только первые 256 байт значением `0x1A`. Это очищает комментарий самого архива. Каталог и содержимое VDF сохраняются. Собранная DLL остаётся машинным кодом с возможными строковыми литералами. Для проверки конкретного артефакта проверь подпись, поле комментария и список файлов внутри. [Проверка и очистка поля в сборке](https://github.com/piratvasyamorexod-alt/OdysseeQuestInspector/blob/d1aae0cbc7fffecef5ec37437cba3cc5549d5a76/Build-Windows.ps1)
